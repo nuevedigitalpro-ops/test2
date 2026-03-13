@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette ukiyo-e onirique */
+    --background: 37 80% 97%; /* #fefaf4 blanc écume */
+    --foreground: 25 30% 20%;
+
+    --card: 37 80% 97%;
+    --card-foreground: 25 30% 20%;
+
+    --popover: 37 80% 97%;
+    --popover-foreground: 25 30% 20%;
+
+    --primary: 43 90% 61%; /* #f5c842 or chaud */
+    --primary-foreground: 25 30% 15%;
+
+    --secondary: 348 70% 84%; /* #f4b8c1 rose poudré */
+    --secondary-foreground: 25 30% 15%;
+
+    --muted: 310 20% 85%; /* #c9a8c4 mauve brumeux lighter */
+    --muted-foreground: 25 20% 40%;
+
+    --accent: 175 35% 75%; /* #a8dbd9 turquoise nacré */
+    --accent-foreground: 25 30% 15%;
+
+    --destructive: 14 72% 66%; /* #e8826a saumon */
+    --destructive-foreground: 37 80% 97%;
+
+    --border: 43 40% 80%;
+    --input: 43 40% 85%;
+    --ring: 43 90% 61%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --rose: 348 70% 84%;
+    --gold: 43 90% 61%;
+    --salmon: 14 72% 66%;
+    --mauve: 310 20% 72%;
+    --turquoise: 175 35% 75%;
+    --cream: 37 80% 97%;
+    --amber: 30 60% 35%;
+
+    --gradient-sunset: linear-gradient(135deg, hsl(348 70% 84%), hsl(43 90% 61%), hsl(14 72% 66%));
+    --gradient-ocean: linear-gradient(180deg, hsl(175 35% 75%), hsl(43 90% 61% / 0.3));
+    --gradient-mist: linear-gradient(135deg, hsl(310 20% 72% / 0.4), hsl(37 80% 97%));
+    --shadow-golden: 0 8px 32px hsl(43 90% 61% / 0.3);
+    --shadow-rose: 0 8px 32px hsl(348 70% 84% / 0.3);
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Cormorant Garamond', serif;
+
+    --sidebar-background: 37 80% 97%;
+    --sidebar-foreground: 25 30% 20%;
+    --sidebar-primary: 43 90% 61%;
+    --sidebar-primary-foreground: 25 30% 15%;
+    --sidebar-accent: 175 35% 75%;
+    --sidebar-accent-foreground: 25 30% 15%;
+    --sidebar-border: 43 40% 80%;
+    --sidebar-ring: 43 90% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-style: italic;
+    cursor: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 600;
+  }
+}
+
+/* SVG noise texture overlay */
+.canvas-texture {
+  position: relative;
+}
+.canvas-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* Brushstroke border effect */
+.brushstroke {
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M0,50 Q25,20 50,50 T100,50' stroke='%23f5c842' stroke-width='3' fill='none' opacity='0.6'/%3E%3C/svg%3E") 30 round;
+}
+
+/* Custom cursor */
+.custom-cursor {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(43 90% 61% / 0.8), hsl(348 70% 84% / 0.4));
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor.hovering {
+  width: 48px;
+  height: 48px;
+}
+
+/* Watercolor wash backgrounds */
+.watercolor-wash {
+  background:
+    radial-gradient(ellipse at 20% 50%, hsl(348 70% 84% / 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, hsl(43 90% 61% / 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, hsl(175 35% 75% / 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse at 40% 30%, hsl(310 20% 72% / 0.08) 0%, transparent 45%);
+}
+
+/* Golden particle animation */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% {
+    transform: translateY(-100vh) translateX(50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-wave {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes watercolor-fade-in {
+  0% {
+    opacity: 0;
+    filter: blur(20px);
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-wave {
+  animation: gentle-wave 4s ease-in-out infinite;
+}
+
+.animate-watercolor-in {
+  animation: watercolor-fade-in 1.2s ease-out forwards;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Scroll reveal */
+.scroll-reveal {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Diagonal composition helper */
+.diagonal-clip {
+  clip-path: polygon(0 0, 100% 5%, 100% 95%, 0 100%);
+}
+
+/* Overlapping image effect */
+.overlap-left {
+  margin-right: -2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.overlap-right {
+  margin-left: -2rem;
+  position: relative;
+  z-index: 1;
+}
